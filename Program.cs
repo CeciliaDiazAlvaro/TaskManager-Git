@@ -38,6 +38,14 @@ class TaskManager
         }
     }
 
+    static void ListTasks()
+    {
+        foreach(Task task in tasks)
+        {
+            Console.WriteLines(task.Name);
+        }
+    }
+
     static void Main()
     {
         AddTask("Study Git");
@@ -47,7 +55,8 @@ class TaskManager
         CompleteTask(name);
 
         DeleteTask(name);
-        Console.WriteLine("Task deleted successfully");
+        Console.WriteLine("Displaying all tasks");
+        ListTasks();
 
 
         foreach (Task task in tasks)
