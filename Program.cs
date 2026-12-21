@@ -20,10 +20,13 @@ class TaskManager
     static void CompleteTask(string name)
     {
         Task task = tasks.Find(task => task.Name == name);
-        if (task != null)
+        if (task == null)
         {
-            task.IsCompleted = true;
+            Console.WriteLine("Unable to find the Task");
+            return;
         }
+
+        task.IsCompleted = true;
     }
 
     static void Main()
