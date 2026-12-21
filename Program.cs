@@ -1,41 +1,19 @@
-﻿class Task
+﻿class TaskManager
 {
-    public string Name { get; set; }
-    public bool IsCompleted { get; set; }
-
-    public Task(string name)
+    private static List<string> tasks = new List<string>();
+    static void AddTask(string task)
     {
-        Name = name;
-        IsCompleted = false;
-    }
-}
-class TaskManager
-{
-    private static List<Task> tasks = new List<Task>();
-    static void AddTask(string name)
-    {
-        tasks.Add(new Task(name);
+        tasks.Add(task);
     }
 
-    static void CompleteTask(string name)
-    {
-        Task task = tasks.Find(task => task.Name == name);
-        if (task != null)
-        {
-            task.IsCompleted = true;
-        }
-    }
-
-    static void Main()
+    static void Mais()
     {
         AddTask("Study Git");
         AddTask("Practice C#");
 
-        CompleteTask("Study Git");
-
-        foreach (Task task in tasks)
+        foreach (string task in tasks)
         {
-            Console.WriteLine($"{task.Name} - Completed: {task.IsCompleted}");
+            Console.WriteLine(task);
         }
     }
 }
