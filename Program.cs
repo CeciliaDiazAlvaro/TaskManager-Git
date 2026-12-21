@@ -29,12 +29,26 @@ class TaskManager
         task.IsCompleted = true;
     }
 
+    static void DeleteTask(string name)
+    {
+        Task task = tasks.Find(t => t.Name == name);
+        if (task != null)
+        {
+            tasks.Remove(task);
+        }
+    }
+
     static void Main()
     {
         AddTask("Study Git");
         AddTask("Practice C#");
 
-        CompleteTask("Study Git");
+        string name= "Study Git"
+        CompleteTask(name);
+
+        DeleteTask(name);
+        Console.WriteLine("Task deleted successfully");
+
 
         foreach (Task task in tasks)
         {
